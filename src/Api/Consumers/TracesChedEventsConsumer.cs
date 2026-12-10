@@ -22,7 +22,7 @@ public class TracesChedEventsConsumer(
         var resourceType = context.GetResourceType();
         if (resourceType != ResourceEventResourceTypes.TracesChed)
         {
-            logger.LogWarning("Unexpected resource type {ResourceType} ignored", resourceType);
+            logger.LogInformation("Unexpected resource type {ResourceType} ignored", resourceType);
             return;
         }
 

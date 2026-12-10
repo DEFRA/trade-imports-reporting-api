@@ -64,7 +64,7 @@ public class ResourceEventsConsumer(
 
         if (invalidClearanceInternalCodes.Length > 0)
         {
-            logger.LogWarning(
+            logger.LogInformation(
                 "Invalid internal clearance decision codes identified : {InvalidDecisionCodes}",
                 string.Join(",", invalidClearanceInternalCodes)
             );
