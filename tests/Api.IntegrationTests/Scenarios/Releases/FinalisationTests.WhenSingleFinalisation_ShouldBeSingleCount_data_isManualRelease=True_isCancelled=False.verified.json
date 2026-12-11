@@ -1,7 +1,7 @@
 ﻿{
   "data": [
     {
-      "timestamp": "0001-01-01T00:00:00Z",
+      "timestamp": "2025-09-03T16:08:00Z",
       "mrn": "Guid_1",
       "itemNumber": 1,
       "commodityCode": "1234856",
@@ -19,7 +19,7 @@
       "dispatchCountryCode": null
     },
     {
-      "timestamp": "0001-01-01T00:00:00Z",
+      "timestamp": "2025-09-03T16:08:00Z",
       "mrn": "Guid_1",
       "itemNumber": 1,
       "commodityCode": "1234856",

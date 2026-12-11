@@ -1,8 +1,8 @@
 ﻿{
   "data": [
     {
-      "timestamp": "0001-01-01T00:00:00Z",
-      "mrn": "oldest",
+      "timestamp": "2025-09-03T00:00:00Z",
+      "mrn": "newest",
       "itemNumber": 1,
       "commodityCode": "1234856",
       "description": "This is goods description",
@@ -19,8 +19,8 @@
       "dispatchCountryCode": null
     },
     {
-      "timestamp": "0001-01-01T00:00:00Z",
-      "mrn": "oldest",
+      "timestamp": "2025-09-03T00:00:00Z",
+      "mrn": "newest",
       "itemNumber": 1,
       "commodityCode": "1234856",
       "description": "This is goods description",
@@ -37,8 +37,8 @@
       "dispatchCountryCode": null
     },
     {
-      "timestamp": "0001-01-01T00:00:00Z",
-      "mrn": "newest",
+      "timestamp": "2025-09-02T23:50:00Z",
+      "mrn": "oldest",
       "itemNumber": 1,
       "commodityCode": "1234856",
       "description": "This is goods description",
@@ -55,8 +55,8 @@
       "dispatchCountryCode": null
     },
     {
-      "timestamp": "0001-01-01T00:00:00Z",
-      "mrn": "newest",
+      "timestamp": "2025-09-02T23:50:00Z",
+      "mrn": "oldest",
       "itemNumber": 1,
       "commodityCode": "1234856",
       "description": "This is goods description",
