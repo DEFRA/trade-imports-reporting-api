@@ -473,7 +473,8 @@ public class ScenarioTestBase(SqsTestFixture sqsTestFixture) : SqsTestBase, IAsy
         string? mrn = null,
         bool isCancelled = false,
         bool isManualRelease = false,
-        bool wait = true
+        bool wait = true,
+        DateTime? mrnCreated = null
     )
     {
         mrn ??= Guid.NewGuid().ToString();
@@ -484,6 +485,7 @@ public class ScenarioTestBase(SqsTestFixture sqsTestFixture) : SqsTestBase, IAsy
             new CustomsDeclarationEvent
             {
                 Id = mrn,
+                Created = mrnCreated ?? messageSentAt,
                 ClearanceRequest = new ClearanceRequest
                 {
                     MessageSentAt = messageSentAt,

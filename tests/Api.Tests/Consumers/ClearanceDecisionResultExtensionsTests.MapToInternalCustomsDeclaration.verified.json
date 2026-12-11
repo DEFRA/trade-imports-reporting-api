@@ -1,7 +1,8 @@
 ﻿{
   "Id": "newest",
   "MrnCreated": "DateTime_1",
-  "LastUpdated": "DateTime_2",
+  "Timestamp": "DateTime_2",
+  "LastUpdated": "DateTime_3",
   "Match": false,
   "MatchLevel1": false,
   "ReleaseType": "Unknown",
