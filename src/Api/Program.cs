@@ -83,10 +83,13 @@ static void ConfigureWebApplication(WebApplicationBuilder builder, string[] args
 
     builder.Services.AddHttpProxyClient();
 
+    // Registered before the consumers: hosted services start in order, so Mongo migrations
+    // complete before any message is consumed
+    builder.Services.AddDbContext(builder.Configuration, integrationTest);
+
     builder.Services.AddConsumers(builder.Configuration);
     builder.Services.AddCustomMetrics();
 
-    builder.Services.AddDbContext(builder.Configuration, integrationTest);
     builder.Services.AddTransient<IReportRepository, ReportRepository>();
     builder.Services.AddTransient<IExtractRepository, ExtractRepository>();
 }
