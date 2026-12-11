@@ -1,25 +1,7 @@
 ﻿{
   "data": [
     {
-      "timestamp": "2025-09-02T23:50:00Z",
-      "mrn": "oldest",
-      "itemNumber": 1,
-      "commodityCode": "1234856",
-      "description": "This is goods description",
-      "quantityOrWeight": 4,
-      "chedReference": "GBCHD2024.5343259",
-      "match": "No",
-      "authority": "PHA",
-      "checkCode": "H222",
-      "decision": "X00",
-      "decisionReasons": null,
-      "level": 1,
-      "mode": "Active",
-      "declarantId": null,
-      "dispatchCountryCode": null
-    },
-    {
-      "timestamp": "0001-01-01T00:00:00Z",
+      "timestamp": "2025-09-03T00:00:40Z",
       "mrn": "newest",
       "itemNumber": 1,
       "commodityCode": "1234856",
@@ -37,7 +19,7 @@
       "dispatchCountryCode": null
     },
     {
-      "timestamp": "0001-01-01T00:00:00Z",
+      "timestamp": "2025-09-03T00:00:40Z",
       "mrn": "newest",
       "itemNumber": 1,
       "commodityCode": "1234856",
@@ -49,6 +31,24 @@
       "checkCode": "H224",
       "decision": "X00",
       "decisionReasons": "No match decision Reason",
+      "level": 1,
+      "mode": "Active",
+      "declarantId": null,
+      "dispatchCountryCode": null
+    },
+    {
+      "timestamp": "2025-09-02T23:50:00Z",
+      "mrn": "oldest",
+      "itemNumber": 1,
+      "commodityCode": "1234856",
+      "description": "This is goods description",
+      "quantityOrWeight": 4,
+      "chedReference": "GBCHD2024.5343259",
+      "match": "No",
+      "authority": "PHA",
+      "checkCode": "H222",
+      "decision": "X00",
+      "decisionReasons": null,
       "level": 1,
       "mode": "Active",
       "declarantId": null,
