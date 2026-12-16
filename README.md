@@ -17,14 +17,14 @@ The Trade Imports Reporting API is a .NET application which subscribes to Data A
 
 ### Prerequisites
 
-- .NET 9 SDK
+- .NET 11 SDK
 - Docker
   - localstack - used for local queuing
   - wiremock - used for mocking out http requests
 
 ### Setup Process
 
-- Install the .NET 9 SDK
+- Install the .NET 11 SDK
 - Install Docker
   - Run the following Docker Compose to set up locally running queues for testing
   ```bash
