@@ -452,10 +452,6 @@ public class ReportRepository(IDbContext dbContext) : IReportRepository
                     { Fields.Decision.MrnCreated, 1 },
                 }
             ),
-            LookupFinalisation(),
-            SetFinalisation(),
-            FilterOutManualReleasesAndCancelled(),
-            UnSetFinalisation(),
             new BsonDocument(
                 "$set",
                 new BsonDocument("boundaries", new BsonArray(boundaries.Select(x => (BsonValue)x)))
@@ -508,6 +504,40 @@ public class ReportRepository(IDbContext dbContext) : IReportRepository
                 )
             ),
             new BsonDocument("$unset", "boundaries"),
+            new BsonDocument(
+                "$group",
+                new BsonDocument
+                {
+                    { "_id", $"${Fields.Decision.Mrn}" },
+                    {
+                        "decisions",
+                        new BsonDocument(
+                            "$push",
+                            new BsonDocument
+                            {
+                                { "bucket", "$bucket" },
+                                { Fields.Decision.Timestamp, $"${Fields.Decision.Timestamp}" },
+                                { Fields.Decision.Match, $"${Fields.Decision.Match}" },
+                            }
+                        )
+                    },
+                }
+            ),
+            new BsonDocument("$set", new BsonDocument(Fields.Decision.Mrn, "$_id")),
+            LookupFinalisation(),
+            SetFinalisation(),
+            new BsonDocument("$unwind", "$decisions"),
+            new BsonDocument(
+                "$set",
+                new BsonDocument
+                {
+                    { "bucket", "$decisions.bucket" },
+                    { Fields.Decision.Timestamp, "$decisions.timestamp" },
+                    { Fields.Decision.Match, "$decisions.match" },
+                }
+            ),
+            FilterOutManualReleasesAndCancelled(),
+            UnSetFinalisation(),
             new BsonDocument(
                 "$group",
                 new BsonDocument
