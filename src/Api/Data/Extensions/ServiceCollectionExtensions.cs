@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Text.RegularExpressions;
+using Defra.TradeImportsReportingApi.Api.Data.Mongo;
 using Microsoft.Extensions.Options;
 using MongoDB.Bson;
 using MongoDB.Bson.IO;
@@ -27,6 +28,7 @@ public static partial class ServiceCollectionExtensions
             return services;
 
         services.AddHostedService<MongoIndexService>();
+        services.AddHostedService<MongoMigrationHostedService>();
         services.AddScoped<IDbContext, MongoDbContext>();
         services.AddSingleton<MongoCommandTracker>();
         services.AddSingleton(sp =>

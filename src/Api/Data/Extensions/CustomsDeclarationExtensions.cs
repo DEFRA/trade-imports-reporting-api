@@ -16,8 +16,9 @@ public static class CustomsDeclarationExtensions
         var cd = new CustomsDeclaration
         {
             Id = customsDeclarationEvent.Id,
-            MrnCreated = customsDeclarationEvent.ClearanceRequest?.MessageSentAt ?? DateTime.MinValue,
-            Timestamp = customsDeclarationEvent.Created,
+            MrnCreated = customsDeclarationEvent.Created,
+            // Fall back to Created so the TTL index on Timestamp does not expire the document immediately
+            Timestamp = customsDeclarationEvent.ClearanceRequest?.MessageSentAt ?? customsDeclarationEvent.Created,
             LastUpdated = customsDeclarationEvent.Updated,
             FinalState = customsDeclarationEvent.Finalisation?.FinalState,
             ReleaseType = customsDeclarationEvent.Finalisation switch

@@ -62,7 +62,7 @@ public class FinalisationTests(SqsTestFixture sqsTestFixture) : ScenarioTestBase
         var expectedTimestamp = messageSentAt.AddMinutes(5);
 
         await SendFinalisation(messageSentAt, mrn, wait: false);
-        await SendFinalisation(expectedTimestamp, mrn, wait: false);
+        await SendFinalisation(expectedTimestamp, mrn, wait: false, mrnCreated: messageSentAt);
         await WaitForFinalisationMrn(mrn, count: 2);
 
         var from = messageSentAt.AddHours(-1);
@@ -109,7 +109,7 @@ public class FinalisationTests(SqsTestFixture sqsTestFixture) : ScenarioTestBase
 
         await SendFinalisation(messageSentAt, mrn, wait: false);
         // Change from Automatic to Manual and different message sent at
-        await SendFinalisation(expectedTimestamp, mrn, isManualRelease: true, wait: false);
+        await SendFinalisation(expectedTimestamp, mrn, isManualRelease: true, wait: false, mrnCreated: messageSentAt);
         await WaitForFinalisationMrn(mrn, count: 2);
 
         var from = messageSentAt.AddHours(-1);
