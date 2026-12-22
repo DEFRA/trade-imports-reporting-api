@@ -12,7 +12,7 @@
   },
   "servers": [
     {
-      "url": "http://localhost/"
+      "url": "http://localhost"
     }
   ],
   "paths": {
@@ -377,14 +377,17 @@
           {
             "name": "match",
             "in": "query",
+            "description": "Whether to return items that have been matched or not matched",
             "required": true,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "example": true
           },
           {
             "name": "matchLevel",
             "in": "query",
+            "description": "The match level to filter on (1, 2 or 3)",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
               "anyOf": [
@@ -396,32 +399,39 @@
                 }
               ],
               "format": "int32"
-            }
+            },
+            "example": 1
           },
           {
             "name": "useV2",
             "in": "header",
+            "description": "Whether to opt in to version 2 of the API",
             "schema": {
               "type": "boolean"
-            }
+            },
+            "example": true
           },
           {
             "name": "from",
             "in": "query",
+            "description": "ISO 8609 UTC only",
             "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
-            }
+            },
+            "example": "2025-09-10T11:08:48Z"
           },
           {
             "name": "to",
             "in": "query",
+            "description": "ISO 8609 UTC only",
             "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
-            }
+            },
+            "example": "2025-09-10T11:08:48Z"
           }
         ],
         "responses": {
@@ -1166,26 +1176,35 @@
           {
             "name": "from",
             "in": "query",
+            "description": "ISO 8609 UTC only",
             "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
-            }
+            },
+            "example": "2025-09-10T11:08:48Z"
           },
           {
             "name": "to",
             "in": "query",
+            "description": "ISO 8609 UTC only",
             "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
-            }
+            },
+            "example": "2025-09-10T11:08:48Z"
           }
         ],
         "responses": {
           "200": {
             "description": "OK",
             "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatumResponseOfChedExtractResponse"
+                }
+              },
               "text/csv": {
                 "schema": {
                   "type": "string"
@@ -1228,26 +1247,35 @@
           {
             "name": "from",
             "in": "query",
+            "description": "ISO 8609 UTC only",
             "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
-            }
+            },
+            "example": "2025-09-10T11:08:48Z"
           },
           {
             "name": "to",
             "in": "query",
+            "description": "ISO 8609 UTC only",
             "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
-            }
+            },
+            "example": "2025-09-10T11:08:48Z"
           }
         ],
         "responses": {
           "200": {
             "description": "OK",
             "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatumResponseOfChedExtractResponse"
+                }
+              },
               "text/csv": {
                 "schema": {
                   "type": "string"
@@ -1290,26 +1318,35 @@
           {
             "name": "from",
             "in": "query",
+            "description": "ISO 8609 UTC only",
             "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
-            }
+            },
+            "example": "2025-09-10T11:08:48Z"
           },
           {
             "name": "to",
             "in": "query",
+            "description": "ISO 8609 UTC only",
             "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
-            }
+            },
+            "example": "2025-09-10T11:08:48Z"
           }
         ],
         "responses": {
           "200": {
             "description": "OK",
             "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatumResponseOfCustomsDeclarationExtractResponse"
+                }
+              },
               "text/csv": {
                 "schema": {
                   "type": "string"
@@ -2223,6 +2260,44 @@
   },
   "components": {
     "schemas": {
+      "ChedExtractResponse": {
+        "required": [
+          "chedReference",
+          "chedType",
+          "created",
+          "updated"
+        ],
+        "type": "object",
+        "properties": {
+          "chedReference": {
+            "type": "string"
+          },
+          "chedType": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "commodityCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "description": "One row per commodity on a CHED, shared by the IPAFFS and TRACES extracts."
+      },
       "ChedReservationsSummaryResponse": {
         "required": [
           "unreserved",
@@ -2338,6 +2413,128 @@
               }
             ],
             "format": "int32"
+          }
+        }
+      },
+      "CustomsDeclarationExtractResponse": {
+        "required": [
+          "mrn",
+          "mrnCreated",
+          "lastUpdated",
+          "itemNumber",
+          "match"
+        ],
+        "type": "object",
+        "properties": {
+          "mrn": {
+            "type": "string"
+          },
+          "mrnCreated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastUpdated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "releaseType": {
+            "type": "string",
+            "nullable": true
+          },
+          "finalState": {
+            "type": "string",
+            "nullable": true
+          },
+          "dispatchCountryCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "itemNumber": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "int32"
+          },
+          "commodityCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "quantityOrWeight": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "enum": [
+                  null
+                ],
+                "nullable": true
+              }
+            ],
+            "format": "double",
+            "nullable": true
+          },
+          "chedReferences": {
+            "type": "string",
+            "nullable": true
+          },
+          "authorities": {
+            "type": "string",
+            "nullable": true
+          },
+          "checkCodes": {
+            "type": "string",
+            "nullable": true
+          },
+          "decisions": {
+            "type": "string",
+            "nullable": true
+          },
+          "match": {
+            "type": "string"
+          }
+        },
+        "description": "One row per commodity (item number) on a customs declaration. Declarant details are\ndeliberately excluded as they may be personally identifiable."
+      },
+      "DatumResponseOfChedExtractResponse": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChedExtractResponse"
+            }
+          }
+        }
+      },
+      "DatumResponseOfCustomsDeclarationExtractResponse": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomsDeclarationExtractResponse"
+            }
           }
         }
       },
@@ -3151,28 +3348,28 @@
   },
   "tags": [
     {
-      "name": "Finalisations"
-    },
-    {
-      "name": "Decisions"
+      "name": "Admin"
     },
     {
       "name": "Clearance Requests"
     },
     {
-      "name": "Notifications"
-    },
-    {
-      "name": "General"
-    },
-    {
-      "name": "Status Information"
+      "name": "Decisions"
     },
     {
       "name": "Extracts"
     },
     {
-      "name": "Admin"
+      "name": "Finalisations"
+    },
+    {
+      "name": "General"
+    },
+    {
+      "name": "Notifications"
+    },
+    {
+      "name": "Status Information"
     }
   ]
 }
