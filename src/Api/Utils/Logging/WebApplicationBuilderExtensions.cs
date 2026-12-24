@@ -63,7 +63,8 @@ public static class WebApplicationBuilderExtensions
                 && x.Properties.TryGetValue("RequestPath", out var path)
                 && path.ToString().Contains("/health")
                 && !x.MessageTemplate.Text.StartsWith("Request finished")
-            );
+            )
+            .Filter.ByExcluding(IsIgnoredFrameworkWarning);
 
         if (!string.IsNullOrWhiteSpace(serviceVersion))
         {
@@ -80,4 +81,23 @@ public static class WebApplicationBuilderExtensions
         if (traceIdHeader != null)
             config.Enrich.WithCorrelationId(traceIdHeader);
     }
+
+    // Start-up warnings from the framework that are expected in our container
+    // setup and need no action, so we drop them rather than log them
+    private static readonly string[] s_ignoredFrameworkWarnings =
+    [
+        // Kestrel: URLS (ASPNETCORE_URLS) is set deliberately and takes precedence over HTTP_PORTS from the base image
+        "Overriding HTTP_PORTS",
+        // Data Protection: keys are ephemeral per container and protect nothing persistent
+        "No XML encryptor configured",
+        "Storing keys in a directory",
+    ];
+
+    private static bool IsIgnoredFrameworkWarning(LogEvent logEvent) =>
+        logEvent.Level == LogEventLevel.Warning
+        && logEvent.Properties.TryGetValue("SourceContext", out var sourceContext)
+        && sourceContext.ToString().StartsWith("\"Microsoft.AspNetCore.", StringComparison.Ordinal)
+        && s_ignoredFrameworkWarnings.Any(prefix =>
+            logEvent.MessageTemplate.Text.StartsWith(prefix, StringComparison.Ordinal)
+        );
 }
